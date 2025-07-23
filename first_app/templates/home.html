@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'cs/style.css' %}">
+
+<h2>Show all employees Biography</h2>
+
+
+<div class="d-flex justify-content-center flex-wrap gap-4 mt-4">
+    {% for item in items %}
+    <div class="card" style="width: 18rem;">
+       {% if item.image %}
+        <img src="{{ item.image.url }}" class="card-img-top" alt="image of {{ item.name }}"/>
+       {% else %}
+         <p>No image available.</p>
+       {% endif %}
+     <div class="card-body">
+        <h5 class="card-title">{{item.name}}</h5>
+        <h6 class="card-title"> Age : {{item.age}}</h6>
+        <h5 class="card-title"> {{item.Profession}}</h5>
+        <p class="card-text">{{item.Text}}</p>
+        <a href="#" class="btn btn-primary">Show Details.</a>
+    </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
